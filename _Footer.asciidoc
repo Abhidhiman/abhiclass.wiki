@@ -1,0 +1,77 @@
+So you want to quiz your visitors? Following JavaScript code can help you to easily create Q and A forms for your web pages without using CGI scripts.
+  
+ The following code will let you display a dialog box indicating whether the selected answer was correct or not. You can also make it redirect the visitor to another web page depending on the answer.
+  
+ 1. First, cut-and-paste the following JavaScript code on to your web page (closer to the top of the page right below the BODY tag is a good location):
+  
+ 
+
+<SCRIPT language="JavaScript"
+         type="text/javascript">
+ <!--
+ //
+ // Documentation:
+ //   http://chami.com/tips/javascript/
+ //
+ function checkAnswer(quizForm,
+                      theAnswer,
+                      urlRight,
+                      urlWrong)
+ {
+   var s = "?";
+ 
+  // go through the "current choices"
+   // to find the selected choice.
+   // radio boxes pointing to choices
+   // must be named "cc"
+   // change if necessary
+   //
+   var i = 0;
+   for(;i<quizForm.elements.length;i++)
+   {
+     if(("cc" ==
+         quizForm.elements[i].name) &&
+        (quizForm.elements[i].checked))
+     {
+       s = quizForm.elements[i].value;
+     }
+   }
+ 
+  // no choice was selected
+   //
+   if("?" == s)
+   {
+     alert("Please make a selection.");
+     return false;
+   }
+ 
+  // check if we have the correct
+   // choice selected
+   //
+   if(s == theAnswer)
+   {
+     alert("'"+s+"' is correct!");
+     if(urlRight)
+     {
+     document.location.href = urlRight;
+     }
+   }
+   else
+   {
+     alert("'"+s+"' is incorrect.");
+     if( urlWrong )
+     {
+     document.location.href = urlWrong;
+     }
+   }
+ 
+  // return "false" to indicate not to
+   // submit the form.
+   // change this to "true" if the form
+   // "action" is valid,
+   // i.e. points to a valid CGI script
+   //
+   return false;
+ }
+ //-->
+ </SCRIPT>
